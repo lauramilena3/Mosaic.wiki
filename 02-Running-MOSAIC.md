@@ -37,9 +37,24 @@ Ensure your raw FASTQ files are stored in the `00_RAW_DATA/` directory.
 Activate the Conda environment and navigate to the MOSAIC directory:
 
 ```bash
-conda activate Mosaic
+conda activate Mosaic_workflow
+conda config --env --set channel_priority flexible
 cd ~/apps/MOSAIC/mosaic
 ```
+
+Set flexible channel priority after activating `Mosaic_workflow`. Some rule
+environments, such as VIGA, need dependencies from lower-priority channels.
+The `--env` option saves this setting inside `Mosaic_workflow`, leaving your
+user-wide Conda configuration unchanged. It applies while this environment is
+active, including when Snakemake creates its rule environments.
+
+Check the active setting with:
+
+```bash
+conda config --show channel_priority
+```
+
+The output should be `channel_priority: flexible`.
 
 ---
 
